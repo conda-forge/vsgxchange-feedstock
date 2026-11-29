@@ -20,3 +20,5 @@ openexr:
 - '3.5'
 target_platform:
 - win-64
+vulkanscenegraph:
+- 1.1.18
