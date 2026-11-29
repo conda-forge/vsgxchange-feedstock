@@ -11,7 +11,7 @@ source:
   sha256: c52a768ea6f32cf56244285c6e86e2ecbb274788c255b5fe244dfa35a6182fcc
 
 build:
-  number: 0
+  number: 1
   script:
     - if: win
       then: call "%RECIPE_DIR%\\build.bat"
@@ -35,14 +35,12 @@ requirements:
     - libvulkan-headers
     - libvulkan-loader
     - openexr
-    # build 0 was linked against the older VulkanSceneGraph ABI.
-    - osg2vsg >=0.3.0 *_1
-    - vulkanscenegraph >=1.1.15
+    - osg2vsg >=0.3.0
+    - vulkanscenegraph
   run:
     # GDAL 3.12+ has namespace GDAL that conflicts with vsgXchange class GDAL.
     - libgdal-core
-    # Keep runtime resolution away from osg2vsg build 0's old VSG ABI.
-    - osg2vsg >=0.3.0 *_1
+    - osg2vsg >=0.3.0
   run_exports:
     - ${{ pin_subpackage('vsgxchange', upper_bound='x.x') }}
   ignore_run_exports:
