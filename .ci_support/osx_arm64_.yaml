@@ -26,3 +26,5 @@ openexr:
 - '3.5'
 target_platform:
 - osx-arm64
+vulkanscenegraph:
+- 1.1.18
